@@ -24,7 +24,7 @@ Statische Dateien, kein Build-Schritt, keine Cookies, kein Tracking, keine Anfra
 
 Oben in `site.js`:
 
-- `LINKS`: Links zu VWA, Podcast (Spotify) und Instagram. Leer = Button „bald verfügbar“
+- `LINKS`: Links zur VWA und zu Instagram. Leer = Button „bald verfügbar“
 - `PODCAST`: Podcast-Datei, Länge, Kapitel und Transkript
 - `PHOTOS` und `PHOTO_EFFECT`: Fotos und Poster-Effekt
 - `QUOTES`: Zitate von Bjarne und Felix
