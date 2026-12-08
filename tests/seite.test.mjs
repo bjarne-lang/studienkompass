@@ -156,6 +156,8 @@ test("Instagram-Aufruf steht auf beiden Seiten als Kasten und in der Fußzeile",
   assert.match(siteJs, /target: "_blank", rel: "noopener"/, "öffnet sicher in neuem Tab");
   assert.match(siteJs, /\(öffnet in neuem Tab\)/, "Screenreader erfahren, dass ein neuer Tab aufgeht");
   assert.match(siteJs, /"Auf Instagram folgen "/, "klarer Handlungsaufruf");
+  assert.match(siteJs, /el\("wbr"\)/, "Handle darf nur nach dem Unterstrich umbrechen");
+  assert.doesNotMatch(css.match(/\.insta-handle \{[^}]*\}/)[0], /overflow-wrap: anywhere/, "kein Umbruch mitten im Wort");
 });
 
 test("Podcast-Seite hat keinen Spotify-Button", () => {

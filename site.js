@@ -115,9 +115,12 @@ function renderInstagram() {
   document.querySelectorAll("[data-instagram-cta]").forEach(box => {
     box.classList.add("insta-cta");
     const text = el("div", { class: "insta-text" });
+    // Umbruch nur nach Unterstrichen erlauben („@dual_ / studienkompass“), nicht mitten im Wort
+    const handleEl = el("p", { class: "insta-handle" });
+    handle.split(/(?<=_)/).forEach((part, i) => { if (i) handleEl.appendChild(el("wbr")); handleEl.append(part); });
     text.append(
       el("span", { class: "insta-label" }, "Instagram"),
-      el("p", { class: "insta-handle" }, handle),
+      handleEl,
       el("p", {}, "Reel, Stories und Karussells zur Kampagne „Welches Studium passt zu mir?“. Mit Bjarne und Felix, direkt aus dem Studienalltag.")
     );
     const link = el("a", { class: "btn dark", href: LINKS.instagram, target: "_blank", rel: "noopener" }, "Auf Instagram folgen ");

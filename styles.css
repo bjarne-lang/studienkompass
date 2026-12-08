@@ -533,7 +533,7 @@ main > section {
   font: 800 0.78rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase;
   background: #161616; color: #FFB800; padding: 6px 10px;
 }
-.insta-cta .insta-handle { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5.5vw, 2.4rem); line-height: 1.05; overflow-wrap: anywhere; }
+.insta-cta .insta-handle { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 4.4vw, 2.2rem); line-height: 1.05; overflow-wrap: break-word; }
 .btn.dark { background: #161616; border-color: #161616; color: #FFFFFF; box-shadow: 4px 4px 0 #FFFFFF; }
 @media (max-width: 640px) { .insta-cta { grid-template-columns: 1fr; } .insta-cta .btn { justify-self: start; } }
 
