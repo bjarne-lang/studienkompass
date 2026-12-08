@@ -137,6 +137,23 @@ test("Schriften sind selbst gehostet, keine Anfragen an Google", () => {
   }
 });
 
+test("Instagram-Link zeigt auf das Kampagnenprofil, ohne Tracking-Parameter", () => {
+  const links = Function(`${siteJs.match(/const LINKS = \{[^}]*\};/)[0]}; return LINKS;`)();
+  const url = new URL(links.instagram);
+  assert.equal(url.hostname, "www.instagram.com");
+  assert.equal(url.pathname, "/dual_studienkompass/");
+  assert.equal(url.search, "", "keine Tracking-Parameter wie utm_source");
+  for (const [name, page] of Object.entries(pages)) {
+    assert.match(page, /id="link-instagram"[^>]*rel="noopener"/, `${name}: Instagram-Button öffnet sicher in neuem Tab`);
+    assert.match(page, /setupLink\("link-instagram", LINKS\.instagram, "Instagram"\)/, `${name}: Button nutzt LINKS.instagram`);
+  }
+});
+
+test("Podcast-Seite hat keinen Spotify-Button", () => {
+  assert.doesNotMatch(podcast, /spotify/i);
+  assert.doesNotMatch(siteJs, /LINKS\.podcast|podcast: ""/);
+});
+
 test("Nichts wird im Browser gespeichert", () => {
   const inline = Object.values(pages).flatMap((p) => [...p.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]));
   const scripts = [...inline, siteJs].join("\n");
