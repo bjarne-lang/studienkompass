@@ -46,3 +46,16 @@ npm test
 ```
 
 Benötigt Node.js ab Version 20, keine weiteren Pakete.
+
+## Änderungen und Releases
+
+`main` und `development` sind geschützt, Änderungen laufen nur über Pull Requests.
+
+1. Neuen Branch von `development` anlegen: `feature/…`, `fix/…` oder `chore/…`
+2. Vor dem Push per Rebase auf den aktuellen Stand von `development` bringen
+3. Pull Request nach `development`, zusammenführen mit **„Rebase and merge“** (`development` bleibt linear)
+4. Release: Pull Request von `development` nach `main`, zusammenführen mit **„Create a merge commit“**
+
+Für Schritt 4 bitte keinen Rebase verwenden: GitHub schreibt dabei die Commits neu, `main` und `development` laufen auseinander und der nächste Release endet im Konflikt. Mit Merge-Commit bleibt `development` immer im Stammbaum von `main`.
+
+Nach dem Zusammenführen in `main` veröffentlicht GitHub Pages die Seite automatisch neu, das dauert meist ein bis zwei Minuten.
