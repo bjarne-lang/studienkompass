@@ -318,9 +318,9 @@
         </div>
         <div class="row">
           <a class="btn sun" href="podcast.html">Zur Podcast-Seite <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" id="link-instagram" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
+      <div data-instagram-cta></div>
     </section>
   </main>
 </div>
@@ -328,6 +328,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Ein Projekt von Bjarne &amp; Felix · Podcast „Welches Studium passt zu mir?“</p>
+    <p data-instagram-link></p>
     <p>Das Quiz läuft komplett in deinem Browser. Es werden keine Antworten gespeichert, keine Cookies gesetzt und nichts getrackt.</p>
   </div>
 </footer>
@@ -1012,7 +1013,6 @@ renderVersus();
 renderWeek("m");
 renderPeople();
 document.querySelectorAll("[data-program]").forEach(a => { a.href = PROGRAM_LINKS[a.dataset.program]; });
-setupLink("link-instagram", LINKS.instagram, "Instagram");
 
 $("start").addEventListener("click", start);
 $("restart").addEventListener("click", () => show("start", "start-title"));
