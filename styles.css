@@ -510,7 +510,6 @@ main > section {
 .chapter:hover:not(:disabled) { border-color: var(--fg); }
 .chapter:disabled { cursor: default; opacity: .6; }
 .chapter .at { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
-.pod-links { margin-top: 28px; }
 .transcript { border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding-block: 14px; max-width: 72ch; }
 .transcript summary { cursor: pointer; font-weight: 800; width: fit-content; }
 .transcript > div { display: grid; gap: 12px; margin-top: 14px; }
@@ -518,6 +517,25 @@ main > section {
 .transcript > div > p:first-child { font-size: 0.88rem; color: var(--muted); }
 .pod-next { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
 .pod-next p { max-width: 52ch; }
+
+/* Instagram-Aufruf: gelber Sticker-Kasten mit festen Farben, damit er auf jedem Band und im Dunkelmodus gleich wirkt.
+   Schwarz auf Gelb 10,4:1. */
+.insta-cta {
+  --focus: #161616;
+  margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 36px; align-items: center;
+  background: #FFB800; color: #161616; border: 3px solid #161616; box-shadow: 8px 8px 0 #161616;
+  padding: clamp(18px, 4vw, 32px);
+}
+.insta-text { display: grid; gap: 8px; min-width: 0; }
+.insta-cta p { color: #161616; max-width: 54ch; }
+.insta-label {
+  justify-self: start; transform: rotate(-2deg);
+  font: 800 0.78rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase;
+  background: #161616; color: #FFB800; padding: 6px 10px;
+}
+.insta-cta .insta-handle { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5.5vw, 2.4rem); line-height: 1.05; overflow-wrap: anywhere; }
+.btn.dark { background: #161616; border-color: #161616; color: #FFFFFF; box-shadow: 4px 4px 0 #FFFFFF; }
+@media (max-width: 640px) { .insta-cta { grid-template-columns: 1fr; } .insta-cta .btn { justify-self: start; } }
 
 .site-foot { background: var(--surface); border-top: 3px solid var(--fg); }
 .site-foot .wrap { padding-block: 22px 40px; display: grid; gap: 8px; font-size: 0.88rem; color: var(--muted); }

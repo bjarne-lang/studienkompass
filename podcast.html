@@ -82,9 +82,7 @@
           <p class="note" id="chapters-note"></p>
         </div>
       </div>
-      <div class="row pod-links">
-        <a class="btn" id="link-instagram" target="_blank" rel="noopener">Instagram</a>
-      </div>
+      <div data-instagram-cta></div>
     </section>
 
     <!-- 02 Hosts -->
@@ -122,6 +120,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Ein Projekt von Bjarne &amp; Felix · Podcast „Welches Studium passt zu mir?“</p>
+    <p data-instagram-link></p>
     <p>Die Seite läuft komplett in deinem Browser. Es werden keine Daten gespeichert, keine Cookies gesetzt und nichts getrackt.</p>
   </div>
 </footer>
@@ -203,7 +202,6 @@ renderFacts(PODCAST.duration);
 renderChapters(renderPlayer());
 renderTranscript();
 renderPeople();
-setupLink("link-instagram", LINKS.instagram, "Instagram");
 </script>
 </body>
 </html>

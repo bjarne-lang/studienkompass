@@ -104,6 +104,35 @@ function renderPeople() {
   if (breakQuote) fillQuote(breakQuote, QUOTES.break, QUOTES.break.who);
 }
 
+/* Instagram-Aufruf: füllt alle [data-instagram-cta] (großer Kasten) und [data-instagram-link] (Textlink, z. B. Fußzeile).
+   Ohne LINKS.instagram werden die Platzhalter entfernt, statt einen toten Link zu zeigen. */
+function renderInstagram() {
+  const boxes = document.querySelectorAll("[data-instagram-cta], [data-instagram-link]");
+  if (!LINKS.instagram) { boxes.forEach(b => b.remove()); return; }
+  const handle = `@${new URL(LINKS.instagram).pathname.replaceAll("/", "")}`;
+  const newTab = () => el("span", { class: "sr-only" }, " (öffnet in neuem Tab)");
+
+  document.querySelectorAll("[data-instagram-cta]").forEach(box => {
+    box.classList.add("insta-cta");
+    const text = el("div", { class: "insta-text" });
+    text.append(
+      el("span", { class: "insta-label" }, "Instagram"),
+      el("p", { class: "insta-handle" }, handle),
+      el("p", {}, "Reel, Stories und Karussells zur Kampagne „Welches Studium passt zu mir?“. Mit Bjarne und Felix, direkt aus dem Studienalltag.")
+    );
+    const link = el("a", { class: "btn dark", href: LINKS.instagram, target: "_blank", rel: "noopener" }, "Auf Instagram folgen ");
+    link.append(el("span", { "aria-hidden": "true" }, "→"), newTab());
+    box.append(text, link);
+  });
+
+  document.querySelectorAll("[data-instagram-link]").forEach(box => {
+    const link = el("a", { href: LINKS.instagram, target: "_blank", rel: "noopener" }, handle);
+    link.appendChild(newTab());
+    box.append("Instagram: ", link);
+  });
+}
+renderInstagram();
+
 /* Poster-Effekt für Fotos: echte Farben, leicht verstärkt und je Farbkanal in 6 flache Stufen zerlegt (Siebdruck-Look).
    Der Filter muss im Dokument stehen, auf das die CSS-Regel img.poster { filter: url(#ba-poster) } verweist. */
 document.body.insertAdjacentHTML("afterbegin", `

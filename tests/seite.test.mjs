@@ -143,10 +143,19 @@ test("Instagram-Link zeigt auf das Kampagnenprofil, ohne Tracking-Parameter", ()
   assert.equal(url.hostname, "www.instagram.com");
   assert.equal(url.pathname, "/dual_studienkompass/");
   assert.equal(url.search, "", "keine Tracking-Parameter wie utm_source");
+});
+
+test("Instagram-Aufruf steht auf beiden Seiten als Kasten und in der Fußzeile", () => {
   for (const [name, page] of Object.entries(pages)) {
-    assert.match(page, /id="link-instagram"[^>]*rel="noopener"/, `${name}: Instagram-Button öffnet sicher in neuem Tab`);
-    assert.match(page, /setupLink\("link-instagram", LINKS\.instagram, "Instagram"\)/, `${name}: Button nutzt LINKS.instagram`);
+    assert.match(page, /<div data-instagram-cta><\/div>/, `${name}: Platz für den Instagram-Kasten`);
+    assert.match(page.match(/<footer class="site-foot">[\s\S]*?<\/footer>/)[0], /<p data-instagram-link><\/p>/, `${name}: Instagram in der Fußzeile`);
+    assert.doesNotMatch(page, /id="link-instagram"/, `${name}: alter Instagram-Button entfernt`);
   }
+  assert.match(siteJs, /function renderInstagram\(\)[\s\S]*?LINKS\.instagram/, "Kasten nutzt LINKS.instagram");
+  assert.match(siteJs, /if \(!LINKS\.instagram\) \{ boxes\.forEach\(b => b\.remove\(\)\); return; \}/, "ohne Link kein toter Kasten");
+  assert.match(siteJs, /target: "_blank", rel: "noopener"/, "öffnet sicher in neuem Tab");
+  assert.match(siteJs, /\(öffnet in neuem Tab\)/, "Screenreader erfahren, dass ein neuer Tab aufgeht");
+  assert.match(siteJs, /"Auf Instagram folgen "/, "klarer Handlungsaufruf");
 });
 
 test("Podcast-Seite hat keinen Spotify-Button", () => {
