@@ -1,7 +1,7 @@
 /* Gemeinsame Bausteine für index.html und podcast.html: Einstellungen, Fotos, Zitate, Dunkelmodus, Kopfzeile. */
 
 // Links hier eintragen. Leer = Button wird als „bald verfügbar“ angezeigt.
-const LINKS = { vwa: "", podcast: "", instagram: "" };
+const LINKS = { vwa: "", instagram: "https://www.instagram.com/dual_studienkompass/" };
 
 /* Podcast-Folge für podcast.html.
    file: Audiodatei (M4A/AAC oder MP3) relativ zur Seite. Leer = Hinweis „Folge erscheint bald“.
